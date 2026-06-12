@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Vishwajeet Kumar – Data & Product</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F0F2F5;
+    --card: #FFFFFF;
+    --ink: #0F1923;
+    --mid: #5A6473;
+    --soft: #9BA4B0;
+    --accent: #1B6EF3;
+    --accent2: #EBF1FF;
+    --tag-bg: #F0F2F5;
+    --tag-border: #DDE1E8;
+    --radius: 18px;
+    --gap: 16px;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  .page {
+    max-width: 520px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+  }
+
+  /* ---- CARD ---- */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07);
+  }
+
+  /* ---- HERO ---- */
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 10px;
+  }
+  .hero-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    line-height: 1.05;
+    color: var(--ink);
+    margin-bottom: 16px;
+  }
+  .hero-bio {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--mid);
+  }
+  .hero-location {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12.5px;
+    color: var(--soft);
+    margin-top: 14px;
+  }
+  .hero-location svg { flex-shrink: 0; }
+
+  /* ---- SECTION LABEL ---- */
+  .section-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 20px;
+  }
+
+  /* ---- TIMELINE ---- */
+  .timeline { display: flex; flex-direction: column; gap: 28px; }
+  .tl-item { display: flex; gap: 14px; }
+  .tl-dot-col { display: flex; flex-direction: column; align-items: center; padding-top: 4px; }
+  .tl-dot {
+    width: 11px; height: 11px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .tl-line {
+    width: 1.5px;
+    flex: 1;
+    background: var(--tag-border);
+    margin-top: 6px;
+  }
+  .tl-item:last-child .tl-line { display: none; }
+  .tl-body { flex: 1; padding-bottom: 4px; }
+  .tl-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.3;
+  }
+  .tl-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 3px;
+    flex-wrap: wrap;
+  }
+  .tl-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+  .tl-date {
+    font-size: 12px;
+    color: var(--soft);
+    white-space: nowrap;
+  }
+  .tl-loc {
+    font-size: 12px;
+    color: var(--soft);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 4px;
+  }
+  .tl-summary {
+    font-size: 13.5px;
+    color: var(--mid);
+    line-height: 1.6;
+    margin-top: 10px;
+  }
+  .tl-resp-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-top: 14px;
+    margin-bottom: 8px;
+  }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+  .tl-bullets li {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+    padding-left: 14px;
+    position: relative;
+  }
+  .tl-bullets li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  /* ---- PROJECTS ---- */
+  .projects { display: flex; flex-direction: column; gap: 14px; }
+  .proj-card {
+    border: 1.5px solid var(--tag-border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  .proj-card:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent2);
+  }
+  .proj-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 6px;
+  }
+  .proj-stack {
+    font-size: 11.5px;
+    color: var(--soft);
+    margin-bottom: 10px;
+    line-height: 1.5;
+  }
+  .proj-desc {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+  }
+
+  /* ---- EDUCATION ---- */
+  .edu-item + .edu-item { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--tag-border); }
+  .edu-school { font-size: 15px; font-weight: 700; color: var(--ink); }
+  .edu-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .edu-degree { font-size: 13px; color: var(--mid); margin-top: 3px; }
+  .edu-year { font-size: 12.5px; color: var(--soft); white-space: nowrap; }
+
+  /* ---- SKILLS ---- */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    background: var(--tag-bg);
+    border: 1.5px solid var(--tag-border);
+    border-radius: 100px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--ink);
+    padding: 6px 14px;
+  }
+
+  /* ---- LANGUAGES ---- */
+  .lang-section { margin-top: 22px; }
+  .lang-label {
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--soft);
+    margin-bottom: 12px;
+  }
+
+  /* ---- CONTACT ---- */
+  .contact-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .contact-title span { color: var(--accent); }
+  .contact-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--mid);
+    margin-bottom: 10px;
+  }
+  .contact-row a { color: var(--accent); text-decoration: none; }
+  .contact-icon {
+    width: 32px; height: 32px;
+    background: var(--accent2);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-icon svg { color: var(--accent); }
+
+  /* ---- ACHIEVEMENTS ---- */
+  .ach-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .ach-list li {
+    font-size: 13px;
+    color: var(--mid);
+    line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+  }
+  .ach-list li::before {
+    content: '★';
+    position: absolute; left: 0;
+    color: var(--accent);
+    font-size: 11px;
+    top: 2px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="card">
+    <div class="hero-eyebrow">Data Analytics &amp; Product Management · Open to Opportunities</div>
+    <div class="hero-name">Vishwajeet Kumar</div>
+    <div class="hero-bio">
+      Analytical and product-focused professional with a background in Electrical Engineering. 
+      Skilled in data analysis, statistical modeling, and cross-functional collaboration. 
+      Passionate about turning raw data into actionable insights and building user-centric products.
+    </div>
+    <div class="hero-location">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+      Khagaria, Bihar, India
+    </div>
+  </div>
+
+  <!-- EXPERIENCE -->
+  <div class="card">
+    <div class="section-label">Experience</div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-dot-col"><div class="tl-dot"></div><div class="tl-line"></div></div>
+        <div class="tl-body">
+          <div class="tl-title">Product Management Intern</div>
+          <div class="tl-meta">
+            <div class="tl-company">PKD Arena</div>
+            <div class="tl-date">Aug 2024 – Mar 2025</div>
+          </div>
+          <div class="tl-loc">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg>
+            Remote
+          </div>
+          <div class="tl-summary">
+            Drove product improvements through market research, wireframing, and data-driven roadmap prioritization to enhance client dashboard UX.
+          </div>
+          <div class="tl-resp-label">Responsibilities</div>
+          <ul class="tl-bullets">
+            <li>Conducted competitive market research and identified 3 critical product gaps with actionable feature proposals.</li>
+            <li>Designed wireframes and collaborated with engineering teams to improve specification clarity and development velocity.</li>
+            <li>Integrated client feedback into the product roadmap using data-driven prioritization frameworks.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <div class="card">
+    <div class="section-label">Projects</div>
+    <div class="projects">
+
+      <div class="proj-card">
+        <div class="proj-title">Business Performance Report</div>
+        <div class="proj-stack">Google Sheets, Google Docs, Google Slides, Google Drive</div>
+        <div class="proj-desc">
+          Collected and organized business data using pivot tables and formulas to summarize KPIs. Built a structured report and summary presentation to communicate findings to non-technical stakeholders.
+        </div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-title">Statistical Modeling in Power Systems</div>
+        <div class="proj-stack">MATLAB, Python, Jupyter Notebook, Regression, Time-Series Analysis</div>
+        <div class="proj-desc">
+          Applied probability distributions and regression models to analyze power system reliability and forecast load. Automated data preprocessing pipelines in Python, significantly reducing analysis time.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- EDUCATION -->
+  <div class="card">
+    <div class="section-label">Education</div>
+
+    <div class="edu-item">
+      <div class="edu-row">
+        <div class="edu-school">Bihar Engineering University (BEU)</div>
+        <div class="edu-year">2020 – 2024</div>
+      </div>
+      <div class="edu-degree">B.Tech in Electrical Engineering &nbsp;·&nbsp; GPA: 7.3/10</div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-row">
+        <div class="edu-school">Relevant Coursework</div>
+      </div>
+      <div class="edu-degree">Data Analytics, Probability &amp; Statistics, Database Management, Linear Algebra</div>
+    </div>
+
+  </div>
+
+  <!-- SKILLS -->
+  <div class="card">
+    <div class="section-label">Skills</div>
+    <div class="tags">
+      <span class="tag">SQL</span>
+      <span class="tag">Python</span>
+      <span class="tag">Excel</span>
+      <span class="tag">Data Visualization</span>
+      <span class="tag">MATLAB</span>
+      <span class="tag">C++</span>
+      <span class="tag">Jupyter Notebook</span>
+      <span class="tag">GitHub</span>
+      <span class="tag">Google Sheets</span>
+      <span class="tag">Google Docs</span>
+      <span class="tag">Google Slides</span>
+      <span class="tag">Statistical Modeling</span>
+    </div>
+
+    <div class="lang-section">
+      <div class="lang-label">Soft Skills</div>
+      <div class="tags">
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Communication</span>
+      </div>
+    </div>
+
+    <div class="lang-section">
+      <div class="lang-label">Languages</div>
+      <div class="tags">
+        <span class="tag">English</span>
+        <span class="tag">Hindi</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ACHIEVEMENTS -->
+  <div class="card">
+    <div class="section-label">Leadership &amp; Achievements</div>
+    <ul class="ach-list">
+      <li><strong>Google Data Analytics Apprenticeship</strong> – Selected for interview rounds among competitive applicant pool (2025), demonstrating strong analytical capabilities.</li>
+      <li><strong>Event Coordinator, Festiverse</strong> – Led a team of 20+ peers to execute multiple large-scale campus events.</li>
+      <li><strong>Coding &amp; Analytics Club</strong> – Active participant in SQL and data visualization hackathons, consistently placing in the top 25%.</li>
+      <li><strong>Peer Educator</strong> – Conducted 15+ tutoring sessions in Excel and Probability for 30+ students, creating learning materials that improved comprehension.</li>
+    </ul>
+  </div>
+
+  <!-- CONTACT -->
+  <div class="card">
+    <div class="section-label">Get in Touch</div>
+    <div class="contact-title">Available for <span>Data Analytics</span> &amp; <span>Product</span> roles.</div>
+
+    <div class="contact-row">
+      <div class="contact-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+      </div>
+      <a href="mailto:vkv851203@gmail.com">vkv851203@gmail.com</a>
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.36a2 2 0 0 1 1.99-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6 6l.94-.94a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      </div>
+      +91 7484091013
+    </div>
+
+    <div class="contact-row">
+      <div class="contact-icon">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+      </div>
+      <a href="https://linkedin.com/in/bantik" target="_blank">linkedin.com/in/bantik</a>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
